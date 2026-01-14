@@ -1,0 +1,132 @@
+Before this course we can write small programs, while after we can write large programs.
+We will be able to automatically generate code from some specification and guarantee correctness.
+
+Objective: Regex, finite automata,
+		   language recognizers,
+		   context-free grammar, language parsers
+
+Tools: Java, JLex, JavaCup
+
+Textbook: Compilers: Principles, Techniques, and Tools by Alfred V. Aho, Ravi Sethi, and Jeffery D. Ullman (Dragon book my beloved)
+
+
+Translators:
+	For high level languages:
+		Compiler: translate high level code into host machine's assembly code
+		Interpreter: process the source code and data at the same time, no assembly code is generated.
+	Assembler: Assembles ASM into machine code
+
+	Q. How can we write a translator?
+	A. Recognize characters,
+	   group characters into logical entities,
+	   check for structural correctness,
+	   make sure combination of words makes sense,
+	   code generation
+
+Structure of a compiler:
+	Source code -> lexical analyzer -> syntax analyzer -> semantic analyzer -> generate code -> improve code -> object code
+	All of these but source code and object code talk with a symbol table and an error handler
+
+	Two categories:
+		Front end (analysis): up to "semantic analyzer" + "symbol table" + "error handler"
+		Back end (code generation): from "generate code"
+
+Our focus is front end:
+	- Automated generation of lexical analyzer
+	- Automated generation of syntax analyzer
+	- A1: Analyze without tools
+	- A2: Use JLex
+	- A3: Bottom-up parser
+	- A4: Translate tiny program into Java and run it
+	- A5: Top-down recursive descent parser
+
+
+-- Languages --
+
+A language is a set of strings
+
+Unlikely that we can enumerate every sentence so how do we define a language?
+
+How to define English:
+	- A set of words
+	- A set of rules
+		- A sentence consists of a subject, verb, and an object
+		- The subject consists of an optional article, followed by an optional adjective, and followed by a noun.
+		- ...
+
+	- More formally
+		Words: {a, the, brown, friendly, good, book, refrigerator, dog, car, sings, eats, likes}
+
+		1. SENTENCE -> SUBJECT VERB OBJECT
+		2. SUBJECT -> ARTICLE ADJECTIVE NOUN
+		3. OBJECT -> ARTICLE ADJECTIVE NOUN
+		4. ARTICLE -> a | the | EMPTY
+		5. ADJECTIVE -> brown | friendly | good | EMPTY
+		6. NOUN -> book | refrigerator | dog | car
+		7. VERB -> sings | eats | likes
+
+
+	Derivation of a Sentence:
+		We can derive a sentence by using the above rules.
+	
+		SENTENCE -> SUBJECT VERB OBJECT                             (1)
+				 -> ARTICLE ADJECTIVE NOUN VERB OBJECT              (2)
+				 -> the ADJECTIVE NOUN VERB OBJECT                  (4)
+				 -> the friendly NOUN VERB OBJECT                   (5)
+				 -> the friendly dog VERB OBJECT                    (6)
+				 -> the friendly dog likes OBJECT                   (7)
+				 -> the friendly dog likes ARTICLE ADJECTIVE NOUN   (3)
+				 -> the friendly dog likes the ADJECTIVE NOUN       (4)
+				 -> the friendly dog likes the brown NOUN           (5)
+				 -> the friendly dog likes the brown car            (6)
+
+
+		We can form a parse tree:
+
+							   / ARTICLE   - the
+					 / SUBJECT - ADJECTIVE - friendly
+							   \ NOUN      - dog
+			SENTENCE - VERB    -           - likes
+							   / ARTICLE   - the
+					 \ OBJECT  - ADJECTIVE - brown
+							   \ NOUN      - car
+
+		Terminal: a, the, brown, friendly, good, book, refrigerator, dog, car, sings, eats, likes, EMPTY
+		Non-terminal: SENTENCE, SUBJECT, VERB, OBJECT, ARTICLE, ADJECTIVE, NOUN
+
+		Parse tree can be constructed top-down by applying rules like above
+		Parse tree can also be constructed bottom-up by applying the rules backwards
+
+			the      - ARTICLE   \
+			friendly - ADJECTIVE - SUBJECT \
+			dog      - NOUN      /
+			likes    -           - VERB    - SENTENCE
+			the      - ARTICLE   \
+			brown    - ADJECTIVE - OBJECT  /
+			car      - NOUN      /
+
+		Here, SUBJECT and OBJECT are decided upon based on context
+
+		Bottom-up is more powerful/efficient while top-up is easier to implement
+
+A grammar is defined by a 4-tuple G = (Σ, N, P, S)
+	Σ : a finite set of terminal objects
+	N : a finite set of non-terminal objects
+	P : a set of productions (rules)
+	S : one of the symbols that is the root
+
+	Example:
+		G = (
+			Σ = {a, the, brown, friendly, good, book, refrigerator, dog, car, sings, eats, likes},
+			N = {SENTENCE, SUBJECT, VERB, NOUN, OBJECT, ADJECTIVE, ARTICLE},
+			P = {
+				SENTENCE -> SUBJECT VERB OBJECT
+				SUBJECT -> ARTICLE ADJECTIVE NOUN
+				OBJECT -> ARTICLE ADJECTIVE NOUN
+				ARTICLE -> a | the | EMPTY
+				ADJECTIVE -> brown | friendly | good | EMPTY
+				NOUN -> book | refrigerator | dog | car
+				VERB -> sings | eats | likes
+			},
+			S = {SENTENCE}
+		)
