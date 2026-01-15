@@ -3,8 +3,8 @@ import java.io.BufferedReader;
 import java.util.Set;
 import java.util.HashSet;
 
-// Current word count: 97
-// Last submission: 2026-01-15 10:44:40
+// Current word count: 94
+// Last submission: 2026-01-15 10:55:51
 
 class A11 {
   public static void main(String[] args) throws Exception {
@@ -30,7 +30,7 @@ class A11 {
     for (String keyword : keywordArray) keywords.add(keyword);
 
     char[] buf = new char[32767];
-    buf[(new FileReader(fileName)).read(buf)] = '$';
+    (new FileReader(fileName)).read(buf);
 
     for (char next : buf) {
       switch (state) {
