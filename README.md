@@ -3,4 +3,4 @@
 ### A11
 Unoptimized apparently (93 words)
 ### A12
-Goated (29 words)
+Goated (26 words)
