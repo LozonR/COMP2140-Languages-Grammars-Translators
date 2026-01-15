@@ -3,8 +3,8 @@ import java.io.BufferedReader;
 import java.util.Set;
 import java.util.HashSet;
 
-// Current word count: 94
-// Last submission: 2026-01-15 10:55:51
+// Current word count: 93
+// Last submission: 2026-01-15 12:16:35
 
 class A11 {
   public static void main(String[] args) throws Exception {
@@ -33,27 +33,26 @@ class A11 {
     (new FileReader(fileName)).read(buf);
 
     for (char next : buf) {
-      switch (state) {
-        case 0:
-          if (isLetter(next)) {
-            state += 1;
-            token += next;
-          }
-          if (next == '"') state += 2;
-          break;
-          
-        case 1:
-          if (isLetterOrDigit(next)) {
-            token += next;
-            continue;
-          } 
-          state -= 1;
-          identifiers.add(token);
-          token = "";
-
-        default:
-          if (next == '"') state -= 2;
+      if (state == 0) {
+        if (isLetter(next)) {
+          state += 1;
+          token += next;
+        }
+        if (next == '"') state += 2;
+        continue;
       }
+
+      if (state == 1) {
+        if (isLetterOrDigit(next)) {
+          token += next;
+          continue;
+        }
+        state -= 1;
+        identifiers.add(token);
+        token = "";
+      }
+      
+      if (next == '"' && state == 2) state = 0;
     }
 
     identifiers.removeAll(keywords);
