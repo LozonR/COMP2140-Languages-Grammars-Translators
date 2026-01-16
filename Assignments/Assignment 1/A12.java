@@ -12,6 +12,11 @@ class A12 {
     for (String id: ids) System.out.println(id);
   }
 
+  // $0 : fileName
+  // $1 : buf
+  // $2 : identifers
+  // $3 : identifer
+
   static Set<String> getIdRegex(String $0) throws Exception {
     char[] $1 = new char[32767];
     (new FileReader($0)).read($1);
