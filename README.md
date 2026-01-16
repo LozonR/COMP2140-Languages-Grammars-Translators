@@ -3,4 +3,4 @@
 ### A11
 Decided nobody is beating my score ever again (24 words)
 ### A12
-Goated (26 words)
+Goated (25 words)
