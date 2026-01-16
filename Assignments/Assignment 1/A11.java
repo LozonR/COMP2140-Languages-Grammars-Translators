@@ -3,8 +3,8 @@ import java.io.BufferedReader;
 import java.util.Set;
 import java.util.HashSet;
 
-// Current word count: 32
-// Last submission: 2026-01-15 23:32:31
+// Current word count: 30
+// Last submission: 2026-01-16 00:53:54
 
 class A11 {
   public static void main(String[] args) throws Exception {
@@ -16,14 +16,14 @@ class A11 {
   // $1 : state
   // $2 : token
   // $3 : identifiers
-  // $4 : deprecated
+  // $4 : quoteCount
   // $5 : deprecated
   // $6 : deprecated
   // $7 : buf
   // $8 : next
 
   static Set<String> getIdentifiers(String $0) throws Exception {
-    int $1 = 0;
+    int $1 = 0, $4 = 0;
     String $2 = "";
     Set<String> $3 = new HashSet<>();
 
@@ -31,14 +31,11 @@ class A11 {
     (new FileReader($0)).read($7);
 
     for (char $8 : $7) {
+      $1 = (($4 += ($8 == 34) ? 1 : 0) % 2 == 0) ? (($1 == 2) ? 0 : $1) : 2;
       if ($1 == 0 && ($8 >= 97 && $8 <= 122 || $8 >= 65 && $8 <= 90)) {
         $2 += $8;
         $1 = 3;
       }
-      if ($1 == 0 && $8 == 34) {
-        $1 = 4;
-      }
-
       if ($1 == 1) {
         if ($8 >= 97 && $8 <= 122 || $8 >= 65 && $8 <= 90 || $8 >= 48 && $8 <= 57) {
           $2 += $8;
@@ -50,9 +47,7 @@ class A11 {
         }
         $2 = "";
       }
-      
-      if ($8 == 34 && $1 == 2) $1 = 0;
-
+     
       if ($1 >= 3) $1 = ($1 == 3) ? 1 : 2;
     }
 
