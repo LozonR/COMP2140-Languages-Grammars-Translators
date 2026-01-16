@@ -3,8 +3,8 @@ import java.io.BufferedReader;
 import java.util.Set;
 import java.util.HashSet;
 
-// Current word count: 43
-// Last submission: 2026-01-15 20:27:30
+// Current word count: 37
+// Last submission: 2026-01-15 23:04:13
 
 class A11 {
   public static void main(String[] args) throws Exception {
@@ -16,9 +16,9 @@ class A11 {
   // $1 : state
   // $2 : token
   // $3 : identifiers
-  // $4 : keywordArray
-  // $5 : keywords
-  // $6 : keyword
+  // $4 : deprecated
+  // $5 : deprecated
+  // $6 : deprecated
   // $7 : buf
   // $8 : next
 
@@ -26,10 +26,6 @@ class A11 {
     int $1 = 0;
     String $2 = "";
     Set<String> $3 = new HashSet<>();
-
-    String[] $4 = {"\127\122\111\124\105", "\122\105\101\104", "\111\106", "\105\114\123\105", "\122\105\124\125\122\116", "\102\105\107\111\116", "\105\116\104", "\115\101\111\116", "\123\124\122\111\116\107", "\111\116\124", "\122\105\101\114"};
-    var $5 = new HashSet<>();
-    for (String $6 : $4) $5.add($6);
 
     char[] $7 = new char[32767];
     (new FileReader($0)).read($7);
@@ -49,7 +45,9 @@ class A11 {
           continue;
         }
         $1 = 0;
-        $3.add($2);
+        if (!"\174\174\127\122\111\124\105\174\122\105\101\104\174\111\106\174\105\114\123\105\174\122\105\124\125\122\116\174\102\105\107\111\116\174\105\116\104\174\115\101\111\116\174\123\124\122\111\116\107\174\111\116\124\174\122\105\101\114\174".contains("\174"+$2+"\174")) {
+          $3.add($2);
+        }
         $2 = "";
       }
       
@@ -58,7 +56,6 @@ class A11 {
       if ($1 >= 3) $1 -= 2;
     }
 
-    $3.removeAll($5);
     return $3;
   } 
 }
