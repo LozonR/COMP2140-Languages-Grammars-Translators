@@ -3,8 +3,8 @@ import java.io.BufferedReader;
 import java.util.Set;
 import java.util.HashSet;
 
-// Current word count: 37
-// Last submission: 2026-01-15 23:04:13
+// Current word count: 32
+// Last submission: 2026-01-15 23:32:31
 
 class A11 {
   public static void main(String[] args) throws Exception {
@@ -35,7 +35,7 @@ class A11 {
         $2 += $8;
         $1 = 3;
       }
-      if ($1 == 0 && $8 == '"') {
+      if ($1 == 0 && $8 == 34) {
         $1 = 4;
       }
 
@@ -51,9 +51,9 @@ class A11 {
         $2 = "";
       }
       
-      if ($8 == '"' && $1 == 2) $1 = 0;
+      if ($8 == 34 && $1 == 2) $1 = 0;
 
-      if ($1 >= 3) $1 -= 2;
+      if ($1 >= 3) $1 = ($1 == 3) ? 1 : 2;
     }
 
     return $3;
