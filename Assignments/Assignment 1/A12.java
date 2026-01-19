@@ -3,7 +3,7 @@ import java.util.HashSet;
 import java.util.Set;
 import java.util.regex.*;
 
-// Current word count: 22
+// Current word count: 25
 // Last submission: 2026-01-16 10:19:01
 
 class A12 {
