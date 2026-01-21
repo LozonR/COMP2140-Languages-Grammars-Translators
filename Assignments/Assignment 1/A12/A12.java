@@ -27,4 +27,3 @@ class A12 {
     return $2;
   }
 }
-
