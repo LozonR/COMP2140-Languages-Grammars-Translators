@@ -1,4 +1,3 @@
-
 public class Simulator {
   public static boolean run(DFA dfa, String input) {
     String state = dfa.startState;
@@ -6,4 +5,3 @@ public class Simulator {
     return dfa.finalStates.contains(state);
   }
 }
-
