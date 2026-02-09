@@ -1,0 +1,36 @@
+terminal String Id, LPAREN, RPAREN, TIMES, DIV, ADD, SUB, DEQUALS, NEQUALS, COMMA;
+terminal Integer Num;
+non terminal PrimaryExpr, MultExpr, OptionalMultExpr, Expr, OptionalExpr, BoolExpr, OptionalActualParams, ActualParams;
+
+
+Expr					::= MultExpr OptionalExpr;
+
+OptionalExpr			::= ADD MultExpr OptionalExpr
+						  | SUB MultExpr OptionalExpr
+						  |
+						  ;
+
+MultExpr				::= PrimaryExpr OptionalMultExpr;
+
+OptionalMultExpr		::= TIMES PrimaryExpr OptionalMultExpr
+						  | DIV PrimaryExpr OptionalMultExpr
+						  |
+						  ;
+
+PrimaryExpr				::= Num
+						  | Id
+						  | LPAREN Expr RPAREN
+						  | Id LPAREN ActualParams RPAREN
+						  ;
+
+BoolExpr				::= Expr DEQUALS Expr
+						  | Expr NEQUALS Expr
+						  ;
+
+ActualParams			::= Expr OptionalActualParams
+						  |
+						  ;
+
+OptionalActualParams	::= COMMA Expr OptionalActualParams
+						  |
+						  ;
