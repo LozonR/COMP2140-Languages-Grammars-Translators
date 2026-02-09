@@ -2,6 +2,15 @@
 # Edit at https://www.toptal.com/developers/gitignore?templates=macos,java
 
 Lectures
+Testing
+*.lex.java
+*Parser.java
+*Symbol.java
+JLex
+java_cup
+Makefile
+.vscode
+*.input
 
 ### Tiny ###
 *.tiny
