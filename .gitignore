@@ -13,6 +13,15 @@ Makefile
 *.input
 *.output
 
+Assignments/Assignment 2/A21/DFA.java
+Assignments/Assignment 2/A21/dfa.txt
+Assignments/Assignment 2/A21/input.txt
+Assignments/Assignment 2/A21/output.txt
+
+Assignments/Assignment 2/A22/A2.output
+
+Assignments/Assignment 3/A3User.java
+
 ### Tiny ###
 *.tiny
 
