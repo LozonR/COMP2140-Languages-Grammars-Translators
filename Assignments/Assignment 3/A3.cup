@@ -1,0 +1,125 @@
+// keywords
+terminal String WRITE, READ, IF, ELSE, RETURN, BEGIN, END, MAIN, STRING, INT, REAL;
+
+// terminals
+terminal String Id, LPAREN, RPAREN, TIMES, DIV, ADD, SUB, EQUALS, DEQUALS, NEQUALS, COMMA, SEMI, QString;
+terminal Integer Num;
+
+// High-level nonterminals
+non terminal Integer Program, Methods, OptionalMethods, Method;
+non terminal Type, FormalParams, OptionalFormalParams, FormalParamsExt, FormalParam;
+
+// Statement nonterminals
+non terminal Block, Statements, OptionalStatements, Statement, LocalVarDecl, AssignStmt, ReturnStmt, IfStmt, WriteStmt, ReadStmt;
+
+// Expression nonterminals
+non terminal PrimaryExpr, MultExpr, OptionalMultExpr, Expr, OptionalExpr, BoolExpr, OptionalActualParams, ActualParams;
+
+precedence left Method, OptionalMethods, Methods;
+
+start with Program;
+
+// High-level nonterminals
+Program					::= Method OptionalMethods:e {: RESULT = 1 + e; :};
+
+Methods					::= Method Methods:e {: RESULT = 1 + e; :}
+						  | Method {: RESULT = 1; :}
+						  ;
+
+OptionalMethods			::= Methods:e {: RESULT = new Integer(e); :}
+						  | {: RESULT = 0; :}
+						  ;
+
+Method					::= Type Id LPAREN OptionalFormalParams RPAREN Block {: RESULT = 1; :}
+						  | Type MAIN Id LPAREN OptionalFormalParams RPAREN Block {: RESULT = 1; :}
+						  ;
+
+Type					::= INT
+						  | REAL
+						  | STRING
+						  ;
+
+FormalParams			::= FormalParam FormalParamsExt;
+
+FormalParamsExt			::= COMMA FormalParam FormalParamsExt
+						  | 
+						  ;
+
+OptionalFormalParams	::= FormalParams
+						  |
+						  ;
+
+FormalParam				::= Type Id;
+
+
+// Statements
+Block					::= BEGIN OptionalStatements END;
+
+Statements				::= Statements Statement
+						  | Statement
+						  ;
+
+OptionalStatements		::= Statements
+						  |
+						  ;
+
+Statement				::= Block
+						  | LocalVarDecl
+						  | AssignStmt
+						  | ReturnStmt
+//						  | IfStmt
+						  | WriteStmt
+						  | ReadStmt
+						  ;
+
+LocalVarDecl			::= Type Id SEMI
+						  | Type AssignStmt
+						  ;
+
+AssignStmt				::= Id EQUALS Expr SEMI
+						  | Id EQUALS QString SEMI
+						  ;
+
+ReturnStmt				::= RETURN Expr SEMI;
+
+// IfStmt					::= IF LPAREN BoolExpr RPAREN Statement
+// 						  	  | IF LPAREN BoolExpr RPAREN Statement ELSE Statement
+//						  	  ;
+
+WriteStmt				::= WRITE LPAREN Expr COMMA QString RPAREN SEMI;
+
+ReadStmt				::= READ LPAREN Id COMMA QString RPAREN SEMI;
+
+
+// Expressions
+Expr					::= MultExpr OptionalExpr;
+
+OptionalExpr			::= ADD MultExpr OptionalExpr
+						  | SUB MultExpr OptionalExpr
+						  |
+						  ;
+
+MultExpr				::= PrimaryExpr OptionalMultExpr;
+
+OptionalMultExpr		::= TIMES PrimaryExpr OptionalMultExpr
+						  | DIV PrimaryExpr OptionalMultExpr
+						  |
+						  ;
+
+PrimaryExpr				::= Num
+						  | Id
+						  | LPAREN Expr RPAREN
+						  | Id LPAREN ActualParams RPAREN
+						  ;
+
+BoolExpr				::= Expr DEQUALS Expr
+						  | Expr NEQUALS Expr
+						  ;
+
+ActualParams			::= Expr OptionalActualParams
+						  |
+						  ;
+
+OptionalActualParams	::= COMMA Expr OptionalActualParams
+						  |
+						  ;
