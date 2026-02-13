@@ -1,125 +1,107 @@
-// keywords
-terminal String WRITE, READ, IF, ELSE, RETURN, BEGIN, END, MAIN, STRING, INT, REAL;
+// keywords _0 = WRITE, _1 = READ, _2 = IF, _3 = ELSE, _4 = RETURN, _5 = BEGIN, _6 = END, _7 = MAIN
+// terminals _8 = Type, _9 = Id, _10 = Num, _11 = LPAREN, _12 = RPAREN, _13 = ADDSUB, _14 = MULDIV, _15 = EQUALS, _16 = DEQUALS, _17 = NEQUALS, _18 = COMMA, _19 = SEMI, _20 = QString
+terminal _0, _1, _2, _3, _4, _5, _6, _7, _8, _9, _10, _11, _12, _13, _14, _15, _16, _17, _18, _19, _20;
 
-// terminals
-terminal String Id, LPAREN, RPAREN, TIMES, DIV, ADD, SUB, EQUALS, DEQUALS, NEQUALS, COMMA, SEMI, QString;
-terminal Integer Num;
+// nonterminals _21 = Program, _22 = Methods, _23 = OptionalMethods, _24 = Method, _25 = FormalParams, _26 = OptionalFormalParams, _27 = FormalParamsExt, _28 = FormalParam, _29 = Block, _30 = Statements, _31 = OptionalStatements, _32 = Statement, _33 = LocalVarDecl, _34 = AssignStmt, _35 = ReturnStmt, _36 = IfStmt, _37 = WriteStmt, _38 = ReadStmt, _39 = PrimaryExpr, _40 = MultExpr, _41 = OptionalMultExpr, _42 = Expr, _43 = OptionalExpr, _44 = BoolExpr, _45 = OptionalActualParams, _46 = ActualParams
+nonterminal Integer _21, _22, _23, _24;
+nonterminal _25, _26, _27, _28, _29, _30, _31, _32, _33, _34, _35, _36, _37, _38, _39, _40, _41, _42, _43, _44, _45, _46;
 
-// High-level nonterminals
-non terminal Integer Program, Methods, OptionalMethods, Method;
-non terminal Type, FormalParams, OptionalFormalParams, FormalParamsExt, FormalParam;
-
-// Statement nonterminals
-non terminal Block, Statements, OptionalStatements, Statement, LocalVarDecl, AssignStmt, ReturnStmt, IfStmt, WriteStmt, ReadStmt;
-
-// Expression nonterminals
-non terminal PrimaryExpr, MultExpr, OptionalMultExpr, Expr, OptionalExpr, BoolExpr, OptionalActualParams, ActualParams;
-
-precedence left Method, OptionalMethods, Methods;
-
-start with Program;
+precedence left _3;
 
 // High-level nonterminals
-Program					::= Method OptionalMethods:e {: RESULT = 1 + e; :};
+_21					::= _24 _23:_00 {: RESULT = 1 + _00; :};
 
-Methods					::= Method Methods:e {: RESULT = 1 + e; :}
-						  | Method {: RESULT = 1; :}
+_22					::= _24 _22:_00 {: RESULT = 1 + _00; :}
+						  | _24 {: RESULT = 1; :}
 						  ;
 
-OptionalMethods			::= Methods:e {: RESULT = new Integer(e); :}
+_23			::= _22:_00 {: RESULT = _00; :}
 						  | {: RESULT = 0; :}
 						  ;
 
-Method					::= Type Id LPAREN OptionalFormalParams RPAREN Block {: RESULT = 1; :}
-						  | Type MAIN Id LPAREN OptionalFormalParams RPAREN Block {: RESULT = 1; :}
-						  ;
+_24					::= _8 _9 _11 _26 _12 _29 {: RESULT = 1; :}
+					  | _8 _7 _9 _11 _26 _12 _29 {: RESULT = 1; :}
+					  ;
 
-Type					::= INT
-						  | REAL
-						  | STRING
-						  ;
+_25			::= _28 _27;
 
-FormalParams			::= FormalParam FormalParamsExt;
-
-FormalParamsExt			::= COMMA FormalParam FormalParamsExt
+_27			::= _18 _28 _27
 						  | 
 						  ;
 
-OptionalFormalParams	::= FormalParams
+_26	::= _25
 						  |
 						  ;
 
-FormalParam				::= Type Id;
+_28				::= _8 _9;
 
 
-// Statements
-Block					::= BEGIN OptionalStatements END;
+// _30
+_29					::= _5 _31 _6;
 
-Statements				::= Statements Statement
-						  | Statement
+_30				::= _30 _32
+						  | _32
 						  ;
 
-OptionalStatements		::= Statements
+_31		::= _30
 						  |
 						  ;
 
-Statement				::= Block
-						  | LocalVarDecl
-						  | AssignStmt
-						  | ReturnStmt
-//						  | IfStmt
-						  | WriteStmt
-						  | ReadStmt
+_32				::= _29
+						  | _33
+						  | _34
+						  | _35
+						  | _36
+						  | _37
+						  | _38
 						  ;
 
-LocalVarDecl			::= Type Id SEMI
-						  | Type AssignStmt
+_33			::= _8 _9 _19
+						  | _8 _34
 						  ;
 
-AssignStmt				::= Id EQUALS Expr SEMI
-						  | Id EQUALS QString SEMI
+_34				::= _9 _15 _42 _19
+						  | _9 _15 _20 _19
 						  ;
 
-ReturnStmt				::= RETURN Expr SEMI;
+_35				::= _4 _42 _19;
 
-// IfStmt					::= IF LPAREN BoolExpr RPAREN Statement
-// 						  	  | IF LPAREN BoolExpr RPAREN Statement ELSE Statement
-//						  	  ;
+ _36					::= _2 _11 _44 _12 _32
+ 						  | _2 _11 _44 _12 _32 _3 _32
+						  ;
 
-WriteStmt				::= WRITE LPAREN Expr COMMA QString RPAREN SEMI;
+_37				::= _0 _11 _42 _18 _20 _12 _19;
 
-ReadStmt				::= READ LPAREN Id COMMA QString RPAREN SEMI;
+_38				::= _1 _11 _9 _18 _20 _12 _19;
 
 
 // Expressions
-Expr					::= MultExpr OptionalExpr;
+_42					::= _40 _43;
 
-OptionalExpr			::= ADD MultExpr OptionalExpr
-						  | SUB MultExpr OptionalExpr
+_43			::= _13 _40 _43
 						  |
 						  ;
 
-MultExpr				::= PrimaryExpr OptionalMultExpr;
+_40				::= _39 _41;
 
-OptionalMultExpr		::= TIMES PrimaryExpr OptionalMultExpr
-						  | DIV PrimaryExpr OptionalMultExpr
+_41		::= _14 _39 _41
 						  |
 						  ;
 
-PrimaryExpr				::= Num
-						  | Id
-						  | LPAREN Expr RPAREN
-						  | Id LPAREN ActualParams RPAREN
+_39				::= _10
+						  | _9
+						  | _11 _42 _12
+						  | _9 _11 _46 _12
 						  ;
 
-BoolExpr				::= Expr DEQUALS Expr
-						  | Expr NEQUALS Expr
-						  ;
+_44				::= _42 _16 _42
+				  | _42 _17 _42
+				  ;
 
-ActualParams			::= Expr OptionalActualParams
+_46			::= _42 _45
 						  |
 						  ;
 
-OptionalActualParams	::= COMMA Expr OptionalActualParams
+_45	::= _18 _42 _45
 						  |
 						  ;
