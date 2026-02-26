@@ -17,34 +17,34 @@ _2 = [\060\061\062\063\064\065\066\067\070\071]+(\.[\060\061\062\063\064\065\066
 _3 = \"[^\"]*\"|\'[^\']*\'
 
 %%
-<_5> {_3} {return new Symbol(A3Symbol._20);}
+<_5> {_3} {return new Symbol(22);}
 
-<_5> "/**" {yybegin(_6);}
-<_6> "**/" {yybegin(_5);}
+<_5> \057\052\052 {yybegin(_6);}
+<_6> \052\052\057 {yybegin(_5);}
 
-<_5> \127\122\111\124\105 {return new Symbol(A3Symbol._0);}
-<_5> \122\105\101\104 {return new Symbol(A3Symbol._1);}
-<_5> \111\106 {return new Symbol(A3Symbol._2);}
-<_5> \105\114\123\105 {return new Symbol(A3Symbol._3);}
-<_5> \122\105\124\125\122\116 {return new Symbol(A3Symbol._4);}
-<_5> \102\105\107\111\116 {return new Symbol(A3Symbol._5);}
-<_5> \105\116\104 {return new Symbol(A3Symbol._6);}
-<_5> \115\101\111\116 {return new Symbol(A3Symbol._7);}
-<_5> \123\124\122\111\116\107|\111\116\124|\122\105\101\114 {return new Symbol(A3Symbol._8);}
+<_5> \127\122\111\124\105 {return new Symbol(2);}
+<_5> \122\105\101\104 {return new Symbol(3);}
+<_5> \111\106 {return new Symbol(4);}
+<_5> \105\114\123\105 {return new Symbol(5);}
+<_5> \122\105\124\125\122\116 {return new Symbol(6);}
+<_5> \102\105\107\111\116 {return new Symbol(7);}
+<_5> \105\116\104 {return new Symbol(8);}
+<_5> \115\101\111\116 {return new Symbol(9);}
+<_5> \123\124\122\111\116\107|\111\116\124|\122\105\101\114 {return new Symbol(10);}
 
-<_5> {_1} {return new Symbol(A3Symbol._9);}
-<_5> {_2} {return new Symbol(A3Symbol._10);}
+<_5> {_1} {return new Symbol(11);}
+<_5> {_2} {return new Symbol(12);}
 
-<_5> "(" {return new Symbol(A3Symbol._11);}
-<_5> ")" {return new Symbol(A3Symbol._12);}
-<_5> "+"|"-" {return new Symbol(A3Symbol._13);}
-<_5> "*"|"/" {return new Symbol(A3Symbol._14);}
-<_5> "==" {return new Symbol(A3Symbol._16);}
-<_5> "!=" {return new Symbol(A3Symbol._17);}
-<_5> "=" {return new Symbol(A3Symbol._15);}
-<_5> "," {return new Symbol(A3Symbol._18);}
-<_5> ";" {return new Symbol(A3Symbol._19);}
+<_5> \050 {return new Symbol(13);}
+<_5> \051 {return new Symbol(14);}
+<_5> \053|\055 {return new Symbol(15);}
+<_5> \052|\057 {return new Symbol(16);}
+<_5> \075\075 {return new Symbol(18);}
+<_5> \041\075 {return new Symbol(19);}
+<_5> \075 {return new Symbol(17);}
+<_5> \054 {return new Symbol(20);}
+<_5> \073 {return new Symbol(21);}
 
-\t|\r|\n|" " {}
-<_5> . {return new Symbol(A3Symbol.error);}
+\n|\t|\r|" " {}
+<_5> . {return new Symbol(1);}
 <_6> . {}
