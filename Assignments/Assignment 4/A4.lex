@@ -18,9 +18,9 @@ import java_cup.runtime.*;
 <_1> . {}
 
 <_0> (\"[^\"]*\"|['][^']*['])|WRITE|READ|IF|ELSE|RETURN|BEGIN|END|MAIN|STRING|INT|REAL|"("|")"|\+|-|\*|/|==|!=|=|,|;|([0-9]+(\.[0-9]+)?)|([A-Za-z][A-Za-z0-9]*)|TRUE|FALSE {
-    for (int _3 = 0; _3 < 27; _3++) {
-        if (yytext().matches("\"[^\"]*\"|[\047][^\047]*[\047]___WRITE---READ---IF---ELSE---RETURN---BEGIN---END---MAIN---STRING---INT---REAL---TRUE---FALSE___[A-Za-z][A-Za-z0-9]*___[0-9]+(\\.[0-9]+)?___\\(___\\)___\\+___-___\\*___/___==___!=___=___,___;".split("---|___")[_3])) {
-            return new Symbol(_3 + 2, yytext());
+    for (int _3 = 0; _3 < 23; _3++) {
+        if (yytext().matches("\"[^\"]*\"|[\047][^\047]*[\047]___WRITE---READ---IF---ELSE---RETURN---BEGIN---END---MAIN---STRING---INT---REAL---TRUE|FALSE___[A-Za-z][A-Za-z0-9]*___[0-9]+(\\.[0-9]+)?___\\(___\\)___\\+|-___\\*|/___==|!=___=___,___;".split("---|___")[_3])) {
+            return new Symbol(_3 + 2, yytext().replace("\'", "\""));
         }
     }
 }

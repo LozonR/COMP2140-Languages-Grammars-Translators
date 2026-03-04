@@ -1,9 +1,9 @@
-terminal String QString, WRITE, READ, IF, ELSE, RETURN, BEGIN, END, MAIN, STRING, INT, REAL, TRUE, FALSE, IDENTIFIER, NUMBER, LPAREN, RPAREN, PLUS, MINUS, TIMES, QUOTIENT, DEQUALS, NEQUALS, EQUALS, COMMA, SEMI;
+terminal String QString, WRITE, READ, IF, ELSE, RETURN, BEGIN, END, MAIN, STRING, INT, REAL, TRUEFALSE, IDENTIFIER, NUMBER, LPAREN, RPAREN, PLUSMINUS, TIMESQUOTIENT, DNEQUALS, EQUALS, COMMA, SEMI;
 
 nonterminal String Program, Methods, Method, Type, FormalParams, OptionalFormalParams, FormalParam, Block, Statements, Statement, LocalVarDecl, AssignStmt, ReturnStmt, IfStmt, WriteStmt, ReadStmt, PrimaryExpr, MultExpr, OptionalMultExpr, Expr, OptionalExpr, BoolExpr, Bool, OptionalActualParams, ActualParams;
 
-precedence left PLUS, MINUS;
-precedence left TIMES, QUOTIENT;
+precedence left PLUSMINUS;
+precedence left TIMESQUOTIENT;
 precedence left ELSE;
 
 start with Program;
@@ -53,7 +53,7 @@ LocalVarDecl            ::= Type:z1 IDENTIFIER:z2 SEMI {: RESULT = z1 + z2 + ";\
                           ;
 
 AssignStmt              ::= IDENTIFIER:z1 EQUALS Expr:z2 SEMI {: RESULT = z1 + " = " + z2 + ";\n"; :}
-                          | IDENTIFIER:z1 EQUALS QString:z2 SEMI {: RESULT = z1 + " = " + z2.replace("\'", "\"") + ";\n"; :}
+                          | IDENTIFIER:z1 EQUALS QString:z2 SEMI {: RESULT = z1 + " = " + z2 + ";\n"; :}
                           ;
 
 ReturnStmt              ::= RETURN Expr:z1 SEMI {: RESULT = "return " + z1 + ";\n"; :};
@@ -63,21 +63,19 @@ IfStmt                  ::= IF LPAREN BoolExpr:z1 RPAREN Statement:z2 {: RESULT 
                           ;
 
 
-WriteStmt               ::= WRITE LPAREN Expr:z1 COMMA QString:z2 RPAREN SEMI {: RESULT = "$$bw = new BufferedWriter(new FileWriter(" + z2.replace("\'", "\"") + "));\n$$bw.write(\"\"+(" + z1 + "));\n$$bw.close();\n"; :};
+WriteStmt               ::= WRITE LPAREN Expr:z1 COMMA QString:z2 RPAREN SEMI {: RESULT = "$$bw = new BufferedWriter(new FileWriter(" + z2 + "));\n$$bw.write(\"\"+(" + z1 + "));\n$$bw.close();\n"; :};
 
-ReadStmt                ::= READ LPAREN IDENTIFIER:z1 COMMA QString:z2 RPAREN SEMI {: RESULT = "$$br = new BufferedReader(new FileReader(" + z2.replace("\'", "\"") + "));\n" + z1 + "=new Integer($$br.readLine()).intValue();\n"; :};
+ReadStmt                ::= READ LPAREN IDENTIFIER:z1 COMMA QString:z2 RPAREN SEMI {: RESULT = "$$br = new BufferedReader(new FileReader(" + z2 + "));\n" + z1 + "=new Integer($$br.readLine()).intValue();\n"; :};
 
 Expr                    ::= MultExpr:z1 OptionalExpr:z2 {: RESULT = z1 + z2; :};
 
-OptionalExpr            ::= TIMES:z1 MultExpr:z2 OptionalExpr:z3 {: RESULT = z1 + z2 + z3; :}
-                          | QUOTIENT:z1 MultExpr:z2 OptionalExpr:z3 {: RESULT = z1 + z2 + z3; :}
+OptionalExpr            ::= TIMESQUOTIENT:z1 MultExpr:z2 OptionalExpr:z3 {: RESULT = z1 + z2 + z3; :}
                           | {: RESULT = ""; :}
                           ;
 
 MultExpr                ::= PrimaryExpr:z1 OptionalMultExpr:z2 {: RESULT = z1 + z2; :};
 
-OptionalMultExpr        ::= PLUS:z1 PrimaryExpr:z2 OptionalMultExpr:z3 {: RESULT = z1 + " " + z2 + " " + z3; :}
-                          | MINUS:z1 PrimaryExpr:z2 OptionalMultExpr:z3 {: RESULT = z1 + " " + z2 + " " + z3; :}
+OptionalMultExpr        ::= PLUSMINUS:z1 PrimaryExpr:z2 OptionalMultExpr:z3 {: RESULT = z1 + " " + z2 + " " + z3; :}
                           | {: RESULT = ""; :} 
                           ;
 
@@ -89,12 +87,10 @@ PrimaryExpr             ::= NUMBER:z1 {: RESULT = z1; :}
                           ;
 
 BoolExpr                ::= Bool:z1 {: RESULT = z1; :}
-                          | Expr:z1 DEQUALS:z2 Expr:z3 {: RESULT = z1 + z2 + z3; :}
-                          | Expr:z1 NEQUALS:z2 Expr:z3 {: RESULT = z1 + z2 + z3; :}
+                          | Expr:z1 DNEQUALS:z2 Expr:z3 {: RESULT = z1 + z2 + z3; :}
                           ;
 
-Bool                    ::= TRUE {: RESULT = "true"; :}
-                          | FALSE {: RESULT = "false"; :}
+Bool                    ::= TRUEFALSE:z1 {: RESULT = z1.toLowerCase(); :}
                           ;
 
 ActualParams            ::= Expr:z1 OptionalActualParams:z2 {: RESULT = z1 + z2; :}
