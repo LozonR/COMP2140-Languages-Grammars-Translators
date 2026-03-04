@@ -1,102 +1,100 @@
-terminal String QString, WRITE, READ, IF, ELSE, RETURN, BEGIN, END, MAIN, STRING, INT, REAL, TRUEFALSE, IDENTIFIER, NUMBER, LPAREN, RPAREN, PLUSMINUS, TIMESQUOTIENT, DNEQUALS, EQUALS, COMMA, SEMI;
+terminal String _0, _1, _2, _3, _4, _5, _6, _7, _8, _9, _10, _11, _12, _13, _14, _15, _16, _17, _18, _19, _20, _21, _22;
 
-nonterminal String Program, Methods, Method, Type, FormalParams, OptionalFormalParams, FormalParam, Block, Statements, Statement, LocalVarDecl, AssignStmt, ReturnStmt, IfStmt, WriteStmt, ReadStmt, PrimaryExpr, MultExpr, OptionalMultExpr, Expr, OptionalExpr, BoolExpr, Bool, OptionalActualParams, ActualParams;
+nonterminal String _23, _24, _25, _26, _27, _28, _29, _30, _31, _32, _33, _34, _35, _36, _37, _38, _39, _40, _41, _42, _43, _44, _45, _46, _47;
 
-precedence left PLUSMINUS;
-precedence left TIMESQUOTIENT;
-precedence left ELSE;
+precedence left _17, _18, _4;
 
-start with Program;
+start with _23;
 
-Program                 ::= Method:z1 Methods:z2 {: RESULT = "import java.io.*;\n\nclass A4 {\nstatic BufferedWriter $$bw;\nstatic BufferedReader $$br;\n" + z1 + z2 + "}"; :};
+_23     ::= _25:_001 _24:_002 {: RESULT = "import java.io.*;\n\nclass A4 {\nstatic BufferedWriter $$bw;\nstatic BufferedReader $$br;\n" + _001 + _002 + "}"; :};
 
-Methods                 ::= Method:z1 Methods:z2 {: RESULT = z1 + z2; :}
-                          | {: RESULT = ""; :}
-                          ;
+_24     ::= _25:_001 _24:_002 {: RESULT = _001 + _002; :}
+          | {: RESULT = ""; :}
+          ;
 
-Method                  ::= Type:z1 IDENTIFIER:z2 LPAREN OptionalFormalParams:z3 RPAREN Block:z4 {: RESULT = "public static " + z1 + z2 + "(" + z3 + ") throws Exception " + z4 + "\n"; :}
-                          | Type:z1 MAIN IDENTIFIER:z2 LPAREN OptionalFormalParams RPAREN Block:z3 {: RESULT = "public static void main(String[] Args) throws Exception " + z3 + "\n"; :}
-                          ;
+_25     ::= _26:_001 _13:_002 _15 _28:_003 _16 _30:_004 {: RESULT = "public static " + _001 + _002 + "(" + _003 + ") throws Exception " + _004 + "\n"; :}
+          | _26:_001 _8 _13:_002 _15 _28 _16 _30:_003 {: RESULT = "public static void main(String[] Args) throws Exception " + _003 + "\n"; :}
+          ;
 
-Type                    ::= STRING {: RESULT = "String "; :}
-                          | INT {: RESULT = "int "; :}
-                          | REAL {: RESULT = "double "; :}
-                          ;
+_26     ::= _9 {: RESULT = "String "; :}
+          | _10 {: RESULT = "int "; :}
+          | _11 {: RESULT = "double "; :}
+          ;
 
-OptionalFormalParams    ::= FormalParam:z1 FormalParams:z2 {: RESULT = z1 + z2; :}
-                          | {: RESULT = ""; :}
-                          ;
+_28     ::= _29:_001 _27:_002 {: RESULT = _001 + _002; :}
+          | {: RESULT = ""; :}
+          ;
 
-FormalParams            ::= COMMA FormalParam:z1 FormalParams:z2 {: RESULT = ", " + z1 + z2; :}
-                          | {: RESULT = ""; :}
-                          ;
+_27     ::= _21 _29:_001 _27:_002 {: RESULT = ", " + _001 + _002; :}
+          | {: RESULT = ""; :}
+          ;
 
-FormalParam             ::= Type:z1 IDENTIFIER:z2 {: RESULT = z1 + z2; :};
+_29     ::= _26:_001 _13:_002 {: RESULT = _001 + _002; :};
 
-Block                   ::= BEGIN Statements:z1 END {: RESULT = "{\n" + z1 + "}"; :};
+_30    ::= _6 _31:_001 _7 {: RESULT = "{\n" + _001 + "}"; :};
 
-Statements              ::= Statement:z1 Statements:z2 {: RESULT = z1 + z2; :}
-                          | {: RESULT = ""; :}
-                          ;
+_31     ::= _32:_001 _31:_002 {: RESULT = _001 + _002; :}
+          | {: RESULT = ""; :}
+          ;
 
-Statement               ::= Block:z1 {: RESULT = z1; :}
-                          | LocalVarDecl:z1 {: RESULT = z1; :}
-                          | AssignStmt:z1 {: RESULT = z1; :}
-                          | ReturnStmt:z1 {: RESULT = z1; :}
-                          | IfStmt:z1 {: RESULT = z1; :}
-	                      | WriteStmt:z1 {: RESULT = z1; :}
-	                      | ReadStmt:z1 {: RESULT = z1; :}
-                          ;
+_32     ::= _30:_001 {: RESULT = _001; :}
+          | _33:_001 {: RESULT = _001; :}
+          | _34:_001 {: RESULT = _001; :}
+          | _35:_001 {: RESULT = _001; :}
+          | _36:_001 {: RESULT = _001; :}
+          | _37:_001 {: RESULT = _001; :}
+          | _38:_001 {: RESULT = _001; :}
+          ;
 
-LocalVarDecl            ::= Type:z1 IDENTIFIER:z2 SEMI {: RESULT = z1 + z2 + ";\n"; :}
-                          | Type:z1 AssignStmt:z2 {: RESULT = z1 + z2; :}
-                          ;
+_33     ::= _26:_001 _13:_002 _22 {: RESULT = _001 + _002 + ";\n"; :}
+          | _26:_001 _34:_002 {: RESULT = _001 + _002; :}
+          ;
 
-AssignStmt              ::= IDENTIFIER:z1 EQUALS Expr:z2 SEMI {: RESULT = z1 + " = " + z2 + ";\n"; :}
-                          | IDENTIFIER:z1 EQUALS QString:z2 SEMI {: RESULT = z1 + " = " + z2 + ";\n"; :}
-                          ;
+_34     ::= _13:_001 _20 _42:_002 _22 {: RESULT = _001 + " = " + _002 + ";\n"; :}
+          | _13:_001 _20 _0:_002 _22 {: RESULT = _001 + " = " + _002 + ";\n"; :}
+          ;
 
-ReturnStmt              ::= RETURN Expr:z1 SEMI {: RESULT = "return " + z1 + ";\n"; :};
+_35     ::= _5 _42:_001 _22 {: RESULT = "return " + _001 + ";\n"; :};
 
-IfStmt                  ::= IF LPAREN BoolExpr:z1 RPAREN Statement:z2 {: RESULT = "if (" + z1 + ") " + z2 + "\n"; :}
-                          | IF LPAREN BoolExpr:z1 RPAREN Statement:z2 ELSE Statement:z3 {: RESULT = "if (" + z1 + ") " + z2 + " else " + z3 + "\n"; :}
-                          ;
+_36     ::= _3 _15 _44:_001 _16 _32:_002 {: RESULT = "if (" + _001 + ") " + _002 + "\n"; :}
+          | _3 _15 _44:_001 _16 _32:_002 _4 _32:_003 {: RESULT = "if (" + _001 + ") " + _002 + " else " + _003 + "\n"; :}
+          ;
 
 
-WriteStmt               ::= WRITE LPAREN Expr:z1 COMMA QString:z2 RPAREN SEMI {: RESULT = "$$bw = new BufferedWriter(new FileWriter(" + z2 + "));\n$$bw.write(\"\"+(" + z1 + "));\n$$bw.close();\n"; :};
+_37     ::= _1 _15 _42:_001 _21 _0:_002 _16 _22 {: RESULT = "$$bw = new BufferedWriter(new FileWriter(" + _002 + "));\n$$bw.write(\"\"+(" + _001 + "));\n$$bw.close();\n"; :};
 
-ReadStmt                ::= READ LPAREN IDENTIFIER:z1 COMMA QString:z2 RPAREN SEMI {: RESULT = "$$br = new BufferedReader(new FileReader(" + z2 + "));\n" + z1 + "=new Integer($$br.readLine()).intValue();\n"; :};
+_38     ::= _2 _15 _13:_001 _21 _0:_002 _16 _22 {: RESULT = "$$br = new BufferedReader(new FileReader(" + _002 + "));\n" + _001 + " = Integer.parseInt($$br.readLine());\n"; :};
 
-Expr                    ::= MultExpr:z1 OptionalExpr:z2 {: RESULT = z1 + z2; :};
+_42     ::= _40:_001 _43:_002 {: RESULT = _001 + _002; :};
 
-OptionalExpr            ::= TIMESQUOTIENT:z1 MultExpr:z2 OptionalExpr:z3 {: RESULT = z1 + z2 + z3; :}
-                          | {: RESULT = ""; :}
-                          ;
+_43     ::= _18:_001 _40:_002 _43:_003 {: RESULT = _001 + _002 + _003; :}
+          | {: RESULT = ""; :}
+          ;
 
-MultExpr                ::= PrimaryExpr:z1 OptionalMultExpr:z2 {: RESULT = z1 + z2; :};
+_40     ::= _39:_001 _41:_002 {: RESULT = _001 + _002; :};
 
-OptionalMultExpr        ::= PLUSMINUS:z1 PrimaryExpr:z2 OptionalMultExpr:z3 {: RESULT = z1 + " " + z2 + " " + z3; :}
-                          | {: RESULT = ""; :} 
-                          ;
+_41     ::= _17:_001 _39:_002 _41:_003 {: RESULT = _001 + " " + _002 + " " + _003; :}
+          | {: RESULT = ""; :} 
+          ;
 
-PrimaryExpr             ::= NUMBER:z1 {: RESULT = z1; :}
-                          | IDENTIFIER:z1 {: RESULT = z1; :}
-                          | Bool:z1 {: RESULT = z1; :}
-                          | LPAREN Expr:z1 RPAREN {: RESULT = "(" + z1 + ")"; :}
-                          | IDENTIFIER:z1 LPAREN ActualParams:z2 RPAREN {: RESULT = z1 + "(" + z2 + ")"; :}
-                          ;
+_39     ::= _14:_001 {: RESULT = _001; :}
+          | _13:_001 {: RESULT = _001; :}
+          | _45:_001 {: RESULT = _001; :}
+          | _15 _42:_001 _16 {: RESULT = "(" + _001 + ")"; :}
+          | _13:_001 _15 _47:_002 _16 {: RESULT = _001 + "(" + _002 + ")"; :}
+          ;
 
-BoolExpr                ::= Bool:z1 {: RESULT = z1; :}
-                          | Expr:z1 DNEQUALS:z2 Expr:z3 {: RESULT = z1 + z2 + z3; :}
-                          ;
+_44     ::= _45:_001 {: RESULT = _001; :}
+          | _42:_001 _19:_002 _42:_003 {: RESULT = _001 + _002 + _003; :}
+          ;
 
-Bool                    ::= TRUEFALSE:z1 {: RESULT = z1.toLowerCase(); :}
-                          ;
+_45     ::= _12:_001 {: RESULT = _001.toLowerCase(); :}
+          ;
 
-ActualParams            ::= Expr:z1 OptionalActualParams:z2 {: RESULT = z1 + z2; :}
-                          | {: RESULT = ""; :}
-                          ;
+_47     ::= _42:_001 _46:_002 {: RESULT = _001 + _002; :}
+          | {: RESULT = ""; :}
+          ;
 
-OptionalActualParams    ::= COMMA:z1 Expr:z2 OptionalActualParams:z3 {: RESULT = z1 + z2 + z3; :}
-                          | {: RESULT = ""; :}
-                          ;
+_46     ::= _21:_001 _42:_002 _46:_003 {: RESULT = _001 + _002 + _003; :}
+          | {: RESULT = ""; :}
+          ;
