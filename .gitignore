@@ -25,6 +25,10 @@ Assignments/Assignment 3/A3User.java
 Assignments/Assignment 4/A4User.java
 Assignments/Assignment 4/A4.java
 
+Assignments/Assignment 5/A5Scanner.java
+Assignments/Assignment 5/A5Sym.java
+Assignments/Assignment 5/*.lex
+
 ### Tiny ###
 *.tiny
 
